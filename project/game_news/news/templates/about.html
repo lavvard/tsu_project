@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>О сайте | GameMouse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        :root {
+            --bg: #121212;
+            --text: #eee;
+            --header: #1f1f2f;
+            --accent: #f0a500;
+            --card: #1e1e2f;
+        }
+
+        body.light {
+            --bg: #ffffff;
+            --text: #222;
+            --header: #e4e4e4;
+            --accent: #d17b00;
+            --card: #f3f3f3;
+        }
+
+        header {
+            background-color: var(--header);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5em;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .logo h2 {
+            font-weight: bold;
+            font-size: 1.4em;
+            margin-left: 20px;
+            color: var(--text);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 32px;
+            background-color: var(--card);
+            min-width: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--accent);
+            color: #000;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="{% url 'news_list' %}" style="text-decoration:none;">
+            <h1>GameMouse</h1>
+        </a>
+        <h2>Самое шустрое игровое СМИ 🐭</h2>
+    </div>
+
+    <nav>
+        <div class="dropdown">
+            <a href="#">Категории ▼</a>
+            <div class="dropdown-content">
+                {% for cat in categories %}
+                    <a href="?category={{ cat.id }}">{{ cat.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <a href="#">Контакты</a>
+
+        <span class="theme-toggle" onclick="toggleTheme()">🌓</span>
+    </nav>
+</header>
+
+<main>
+    <h2>О сайте GameMouse</h2>
+
+    <p>
+        GameMouse — самое шустрое игровое СМИ.  
+        Здесь вы найдете свежие игровые новости, обзоры техники, статьи о ПК и консолях.
+    </p>
+
+    <p>
+        Контент публикуется администрацией сайта — только проверенные материалы.
+    </p>
+
+    <p>
+        Проект находится в ранней разработке. Регистрация пока недоступна.
+    </p>
+
+    <h3>Наши цели:</h3>
+    <ul>
+        <li>Давать самую свежую информацию об индустрии игр.</li>
+        <li>Публиковать честные обзоры и статьи.</li>
+        <li>Создавать дружное сообщество ❤️</li>
+    </ul>
+</main>
+
+
+<script>
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light");
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle("light");
+        localStorage.setItem("theme",
+            document.body.classList.contains("light") ? "light" : "dark"
+        );
+    }
+</script>
+
+</body>
+</html>

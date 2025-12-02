@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>О сайте | GameMouse</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #121212;
+    --text: #eee;
+    --header: #1f1f2f;
+    --accent: #f0a500;
+    --card: #1e1e2f;
+}
+body.light {
+    --bg: #ffffff;
+    --text: #222;
+    --header: #e4e4e4;
+    --accent: #d17b00;
+    --card: #f3f3f3;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+header {
+    background-color: var(--header);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo { display: flex; align-items: center; }
+.logo h1 { font-family: 'Orbitron', sans-serif; font-size: 2.5em; color: var(--accent); margin: 0; }
+.logo h2 { font-weight: bold; font-size: 1.4em; margin-left: 20px; color: var(--text); }
+nav { display: flex; gap: 25px; align-items: center; }
+nav a { color: var(--text); text-decoration: none; font-weight: bold; }
+nav a:hover { color: var(--accent); }
+.theme-toggle { cursor: pointer; font-weight: bold; color: var(--accent); }
+main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+h2 { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="{% url 'news_list' %}" style="text-decoration:none;"><h1>GameMouse</h1></a>
+        <h2>Самое шустрое игровое СМИ 🐭</h2>
+    </div>
+
+    <nav>
+        <a href="{% url 'news_list' %}">Главная</a>
+        <a href="#">Вход (в разработке)</a>
+        <span class="theme-toggle" onclick="toggleTheme()">🌓</span>
+    </nav>
+</header>
+
+<main>
+    <h2>О сайте GameMouse</h2>
+    <p>
+        Добро пожаловать на GameMouse — самое шустрое игровое СМИ!
+        Здесь вы найдете самые свежие новости о играх, консольных и ПК-проектах, а также обзоры и статьи, касающиеся техники.
+        Контент публикуется администрацией сайта, чтобы вы получали только проверенную информацию
+    </p>
+    <p>
+        Наш ресурс находится на стадии ранней разработки, поэтому на данный момент создание аккаунта не предоставляется возможным
+    </p>
+    <h3>Наши цели:</h3>
+    <ul>
+        <li>Информировать гиков о последних новинках индустрии.</li>
+        <li>Предоставлять качественные статьи и обзоры.</li>
+        <li>Создавать сообщество заинтересованных пользователей ❤️</li>
+    </ul>
+</main>
+
+<script>
+if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+function toggleTheme() {
+    document.body.classList.toggle('light');
+    localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+</script>
+
+</body>
+</html>

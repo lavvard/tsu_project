@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>GameMouse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #121212;
+            --text: #eee;
+            --header: #1f1f2f;
+            --accent: #f0a500;
+            --card: #1e1e2f;
+        }
+        body.light {
+            --bg: #ffffff;
+            --text: #222;
+            --header: #e4e4e4;
+            --accent: #d17b00;
+            --card: #f3f3f3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: var(--header);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .logo { display: flex; align-items: center; }
+        .logo h1 { font-family: 'Orbitron', sans-serif; color: var(--accent); font-size: 2.5em; font-weight: 700; }
+        .logo h2 { font-weight: bold; font-size: 1.5em; color: var(--text); margin-left: 20px; }
+
+        nav { display: flex; align-items: center; gap: 25px; }
+        nav a { color: var(--text); text-decoration: none; font-weight: bold; transition: color 0.3s; }
+        nav a:hover { color: var(--accent); }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 30px;
+            background-color: var(--card);
+            min-width: 150px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .dropdown-content a {
+            padding: 10px 15px;
+            display: block;
+            color: var(--text);
+        }
+        .dropdown-content a:hover { background-color: var(--accent); color: #000; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .news-card {
+            background-color: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .news-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.5); }
+        .news-card img { width: 100%; height: 180px; object-fit: cover; }
+        .card-content { padding: 15px; }
+
+        .category-tag { background-color: var(--accent); color: #000; font-weight: bold; display: inline-block; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; font-size: 0.85em; }
+        .card-content h2 a { color: var(--accent); text-decoration: none; }
+        .card-content h2 a:hover { text-decoration: underline; }
+        .pub-date { font-size: 0.85em; color: #aaa; margin: 10px 0; }
+        .card-content p { color: var(--text); }
+        .read-more { margin-top: 10px; display: inline-block; color: var(--accent); text-decoration: none; font-weight: bold; }
+        .read-more:hover { text-decoration: underline; }
+
+        .theme-toggle { cursor: pointer; font-weight: bold; color: var(--accent); }
+
+        @media (max-width: 800px) {
+            header { flex-direction: column; align-items: flex-start; }
+            nav { margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="{% url 'news_list' %}" style="text-decoration:none;"><h1>GameMouse</h1></a>
+        <h2>Самое шустрое игровое СМИ 🐭</h2>
+    </div>
+
+    <nav>
+        <div class="dropdown">
+            <a href="#">Категории ▼</a>
+            <div class="dropdown-content">
+                {% for cat in categories %}
+                    <a href="?category={{ cat.id }}">{{ cat.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        <a href="{% url 'about' %}">О сайте</a>
+        <a href="#">Контакты</a>
+        <a href="#">Войти (в разработке)</a>
+        <span class="theme-toggle" onclick="toggleTheme()">🌓</span>
+    </nav>
+</header>
+
+<main>
+    {% for news in news_list %}
+    <div class="news-card">
+
+        {% if news.category %}
+            <div class="category-tag">{{ news.category.name }}</div>
+        {% endif %}
+
+        {% if news.image %}
+            <img src="{{ news.image_url }}" alt="{{ news.title }}">
+        {% endif %}
+
+        <div class="card-content">
+            <h2><a href="{% url 'news_detail' news.pk %}">{{ news.title }}</a></h2>
+            <div class="pub-date">{{ news.pub_date|date:"d M Y, H:i" }}</div>
+            <p>{{ news.content|truncatewords:30 }}</p>
+            <a class="read-more" href="{% url 'news_detail' news.pk %}">Читать далее →</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Новостей пока нет.</p>
+    {% endfor %}
+</main>
+
+<script>
+if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+function toggleTheme() {
+    document.body.classList.toggle('light');
+    localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+</script>
+
+</body>
+</html>

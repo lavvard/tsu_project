@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ news_item.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .pub-date {
+            color: #777;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+        .content {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        nav a {
+            margin: 0 10px;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>{{ news_item.title }}</h1>
+        <div class="pub-date">{{ news_item.pub_date }}</div>
+        <nav>
+            <a href="{% url 'news_list' %}">Главная</a>
+            <a href="#">О сайте</a>
+            <a href="#">Контакты</a>
+        </nav>
+    </header>
+
+    {% if news_item.image_url %}
+        <img src="{{ news_item.image_url }}" alt="Картинка новости">
+    {% endif %}
+
+    <div class="content">
+        {{ news_item.content }}
+    </div>
+
+    <a href="{% url 'news_list' %}">&larr; Назад к списку новостей</a>
+</body>
+</html>
